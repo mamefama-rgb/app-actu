@@ -1,11 +1,4 @@
 <?php
-/**
- * connexion.php
- * -----------------
- * Simple script de connexion (pas de classe, pas de Modèle).
- * On l'inclut en haut de chaque page qui a besoin de la base.
- */
-
 $host     = "localhost";
 $dbname   = "mglsi_news";
 $user     = "root";

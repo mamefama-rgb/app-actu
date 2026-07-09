@@ -1,33 +1,23 @@
 <?php
-/**
- * index.php - VERSION 1 (SANS MVC)
- * ------------------------------------
- * Volontairement, tout est ici dans le même fichier : la connexion,
- * les requêtes SQL, la logique (quelle catégorie afficher) et le
- * HTML. On ne sépare pas en Modèle/Vue/Contrôleur pour cette version.
- * Le menu reste néanmoins DYNAMIQUE : il est généré par une boucle
- * PHP sur le résultat d'une requête SQL, jamais écrit en dur.
- */
 
 require_once 'connexion.php';
 
-// 1) On récupère TOUTES les catégories -> pour construire le menu
 $stmtCategories = $pdo->query("SELECT * FROM Categorie ORDER BY id ASC");
 $categories = $stmtCategories->fetchAll();
 
-// 2) On regarde si l'utilisateur a cliqué sur une catégorie précise
+
 $categorieActive = isset($_GET['categorie']) ? (int) $_GET['categorie'] : null;
 
-// 3) On récupère les articles à afficher, selon le cas
+
 if ($categorieActive === null) {
-    // Accueil : tous les articles, toutes catégories confondues
+
     $sqlArticles = "SELECT a.*, c.libelle AS categorieLibelle
                     FROM Article a
                     LEFT JOIN Categorie c ON a.categorie = c.id
                     ORDER BY a.dateCreation DESC";
     $stmtArticles = $pdo->query($sqlArticles);
 } else {
-    // Une seule catégorie : uniquement ses articles
+
     $sqlArticles = "SELECT a.*, c.libelle AS categorieLibelle
                     FROM Article a
                     LEFT JOIN Categorie c ON a.categorie = c.id
