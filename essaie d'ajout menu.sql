@@ -1,6 +1,5 @@
-# 1. Ajouter un nouveau menu (une nouvelle catégorie)
+
 INSERT INTO Categorie (libelle) VALUES ('Culture');
-# Retournez sur http://localhost/actu-app/ et rafraîchissez (F5)
 
 
 INSERT INTO Article (titre, contenu, categorie)
