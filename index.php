@@ -1,6 +1,16 @@
 <?php
+$host     = "localhost";
+$dbname   = "mglsi_news";
+$user     = "root";
+$password = "";
 
-require_once 'connexion.php';
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Erreur de connexion à la base de données : " . $e->getMessage());
+}
+
 
 $stmtCategories = $pdo->query("SELECT * FROM Categorie ORDER BY id ASC");
 $categories = $stmtCategories->fetchAll();
